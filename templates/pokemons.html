@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if pokemon %}#{{ pokemon.id }} - {{ pokemon.nombre }}{% else %}Lista de Pokémon{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="/static/imagenes/pokebola.png">
+    <style>
+        /* pequeño ajuste para que el enlace de volver destaque */
+        .back-link { display: inline-block; margin-top: 12px; text-decoration: none; color: #fff; background: #007bff; padding: 8px 12px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    {% if pokemon %}
+        <h1 class="poke">Pokédex</h1>
+        <div class="details">
+            <h1>#{{ pokemon.id }} {{ pokemon.nombre }}</h1>
+            <img class="pokemon-image" src="{{ url_for('static', filename='imagenes/' ~ pokemon.imagen) }}" alt="{{ pokemon.nombre }}">
+            <p><strong>Tipo:</strong> {{ pokemon.tipo }}</p>
+            <p><strong>Poder:</strong> {{ pokemon.poder }}</p>
+            <p><strong>Altura:</strong> {{ pokemon.altura }}</p>
+            <p><strong>Peso:</strong> {{ pokemon.peso }}</p>
+            <a class="back-link" href="/pokemons">Volver a la lista</a>
+        </div>
+    {% else %}
+        <h1 class="poke">Pokédex</h1>
+        <div class="pokemon-list">
+            {% for pokemon in pokedex %}
+                <div class="card">
+                    <h2>{{ pokemon.nombre }}</h2>
+                    <img src="{{ url_for('static', filename='imagenes/' ~ pokemon.imagen) }}" alt="{{ pokemon.nombre }}" class="pokemon-image">
+                    <p><strong>Tipo:</strong> {{ pokemon.tipo }}</p>
+                    <p><strong>Poder:</strong> {{ pokemon.poder }}</p>
+                    <p><strong>Altura:</strong> {{ pokemon.altura }}</p>
+                    <p><strong>Peso:</strong> {{ pokemon.peso }}</p>
+                    <a href="/pokemon/{{ pokemon.id }}">Ver Detalles</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</body>
+</html>
